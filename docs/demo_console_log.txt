@@ -1,0 +1,177 @@
+Synthetic dataset written: 31 files under data\sources
+
+====================================================================================================
+  0. Generate synthetic sources (4 cases + 40-person background cohort)
+====================================================================================================
+
+====================================================================================================
+  1. BATCH run: ingest -> quality gates -> silver/gold/vector -> feature store -> plans -> monitoring
+====================================================================================================
+INFO    [orchestrator] run 20261207T112548-a7b23e started (mode=batch)
+INFO    [ingest] hrms_employees: 1 file(s), 44 record(s), 1 new in bronze
+INFO    [ingest] hrms_managers: 1 file(s), 4 record(s), 1 new in bronze
+INFO    [ingest] hrms_holidays: 1 file(s), 3 record(s), 1 new in bronze
+INFO    [ingest] hrms_skills_inventory: 1 file(s), 277 record(s), 1 new in bronze
+WARNING [ingest] transient failure, retry 1/3 in 0.2s: hrms_schedule_feed: HTTP 503 Service Unavailable (simulated)
+INFO    [ingest] hrms_schedule_feed: 1 file(s), 44 record(s), 1 new in bronze
+INFO    [ingest] project_calendar: 1 file(s), 4 record(s), 1 new in bronze
+INFO    [ingest] job_descriptions: 4 file(s), 4 record(s), 4 new in bronze
+INFO    [ingest] competency_matrix: 1 file(s), 8 record(s), 1 new in bronze
+INFO    [ingest] resumes: 3 file(s), 3 record(s), 3 new in bronze
+INFO    [ingest] interview_feedback: 2 file(s), 2 record(s), 2 new in bronze
+INFO    [ingest] week1_notes: 1 file(s), 1 record(s), 1 new in bronze
+INFO    [ingest] appraisals: 1 file(s), 4 record(s), 1 new in bronze
+INFO    [ingest] feedback_360: 1 file(s), 1 record(s), 1 new in bronze
+INFO    [ingest] project_history: 1 file(s), 3 record(s), 1 new in bronze
+INFO    [ingest] poc_briefs: 1 file(s), 1 record(s), 1 new in bronze
+INFO    [ingest] track_requests: 1 file(s), 4 record(s), 1 new in bronze
+INFO    [ingest] catalog_modules: 1 file(s), 24 record(s), 1 new in bronze
+INFO    [ingest] catalog_prerequisites: 1 file(s), 16 record(s), 1 new in bronze
+INFO    [ingest] rubric_templates: 1 file(s), 1 record(s), 1 new in bronze
+INFO    [ingest] sme_directory: 1 file(s), 5 record(s), 1 new in bronze
+INFO    [ingest] skill_taxonomy: 1 file(s), 23 record(s), 1 new in bronze
+INFO    [ingest] lms_history: 1 file(s), 182 record(s), 1 new in bronze
+INFO    [ingest] adhoc_documents: 3 file(s), 3 record(s), 3 new in bronze
+INFO    [ingest] ok in 625.5 ms
+INFO    [conform] ok in 21.3 ms
+INFO    [quality_gate] ok in 70.1 ms
+INFO    [silver_write] ok in 821.1 ms
+INFO    [warehouse_load] ok in 361.1 ms
+INFO    [vector_index] ok in 39.8 ms
+INFO    [feature_store] ok in 868.4 ms
+INFO    [effort_model] ok in 24.1 ms
+INFO    [plan_generation] ok in 154.8 ms
+INFO    [monitoring] ok in 74.7 ms
+INFO    [orchestrator] run SUCCEEDED; manifest lakehouse/versions/runs/20261207T112548-a7b23e.json
+
+====================================================================================================
+  2. QUALITY GATES - pass vs quarantine
+====================================================================================================
+  E1001 (new hire ): PASS=10, WARN=9, QUARANTINE=0, HELD=0
+  E2002 (promotion): PASS=24, WARN=5, QUARANTINE=0, HELD=0
+  E3003 (PoC shift): PASS=11, WARN=2, QUARANTINE=0, HELD=0
+  E4004 (MALFORMED): PASS=0, WARN=0, QUARANTINE=5, HELD=0
+
+  Why E4004 was stopped:
+    - [employees] SCHEMA_TYPE: join_date='2027-13-45' is not a valid date
+    - [employees] MISSING_MANDATORY: location is missing
+    - [track_requests] MISSING_SCHEDULE_FEED: no HRMS leave/shift feed; fallback -> default capacity, flagged 'capacity_assumed'
+    - [track_requests] MISSING_MANDATORY: target_jd_version is missing
+    - [resumes] PII_HARD_IDENTIFIER: ['AADHAAR', 'BANK_ACCOUNT', 'PAN'] found in text; masked copy to quarantine
+    - [interview_signals] FEEDBACK_CONFLICT: recommendation=strong_hire but overall_rating=1
+    - [interview_signals] FEEDBACK_CONFLICT: skill(s) ['spark'] rated both strong and severe gap by same interviewer
+    - [interview_signals] FEEDBACK_CONFLICT: recommendation=strong_hire but overall_rating=1
+    - [interview_signals] FEEDBACK_CONFLICT: skill(s) ['spark'] rated both strong and severe gap by same interviewer
+
+  Open data-steward tickets: 5
+WARNING [on_demand] E4004: no plan generated (quarantined - see data-steward ticket)
+  On-demand plan request for E4004 -> BLOCKED
+
+====================================================================================================
+  3. PLANS + EVALUATION CRITERIA for the three valid cases (DRAFT, pending human approval)
+====================================================================================================
+
+  PLN-E1001-TR-001 v1 [onboarding] 32.5 h, completion 2027-02-02 (deadline 2027-02-26)
+   1. M11 On-call & Incident Handoff Playbook     4.0h  2026-12-15..2026-12-18  eval 2026-12-22  RT-SHADOW@v1>=3.0  reporting_manager:M900
+   2. M05 Airflow Orchestration Essentials        9.0h  2026-12-18..2027-01-05  eval 2027-01-07  RT-HANDSON@v2>=3.0  sme_assessor:S501
+   3. M23 DPDP & Secure Data Handling             2.5h  2027-01-05..2027-01-08  eval 2027-01-12  RT-HANDSON@v2>=3.0  sme_assessor:S502
+   4. M09 Data Quality Engineering & Validation   5.0h  2027-01-08..2027-01-14  eval 2027-01-18  RT-HANDSON@v2>=3.0  sme_assessor:S502
+   5. M10 Legacy Informatica PowerCenter Runbook  5.5h  2027-01-22..2027-01-29  eval 2027-02-02  RT-SHADOW@v1>=3.0  reporting_manager:M900  [after M09]
+   6. M07 Dimensional Data Modeling               6.5h  2027-01-14..2027-01-21  eval 2027-01-25  RT-HANDSON@v2>=3.0  sme_assessor:S501
+   human review: Hiring manager approves plan (probation decisions stay with the manager); L&D partner to confirm Week-1 unsaid responsibilities and propose a JD update
+
+  PLN-E2002-TR-002 v1 [promotion] 35.0 h, completion 2027-03-01 (deadline 2027-04-30)
+   1. M08 Lakehouse Data Modeling at Scale        5.0h  2026-12-14..2026-12-23  eval 2027-01-04  RT-DESIGN@v2>=3.25  sme_panel:S501,M901
+   2. M13 Data System Design Studio              10.0h  2027-01-06..2027-02-01  eval 2027-02-03  RT-DESIGN@v2>=3.25  sme_panel:S501,M901  [after M08]
+   3. M14 Mentoring & Coaching for Senior Engine  5.0h  2026-12-23..2027-01-06  eval 2027-01-08  RT-CASE@v1>=3.25  reporting_manager:M901
+   4. M16 AWS Core Services Bootcamp              6.5h  2027-02-01..2027-02-10  eval 2027-02-12  RT-HANDSON@v2>=3.25  sme_assessor:S503
+   5. M15 FinOps: Cloud Cost Optimisation for Da  5.0h  2027-02-17..2027-02-25  eval 2027-03-01  RT-HANDSON@v2>=3.25  sme_assessor:S505  [after M16]
+   6. M21 Code Review Excellence                  3.5h  2027-02-10..2027-02-17  eval 2027-02-19  RT-CASE@v1>=3.25  reporting_manager:M901
+   human review: Reporting manager approves plan; Promotion committee sees evidence only; decision is human; Manager to review conflicting 360 feedback on ['stakeholder_comms']
+
+  PLN-E3003-TR-003 v1 [work_stack_shift] 47.0 h, completion 2027-01-29 (deadline 2027-01-29)
+   1. M16 AWS Core Services Bootcamp              6.5h  2026-12-14..2026-12-17  eval 2026-12-24  RT-HANDSON@v2>=3.0  sme_assessor:S503
+   2. M17 Serverless on AWS: Lambda & Step Funct 11.5h  2026-12-28..2027-01-06  eval 2027-01-08  RT-HANDSON@v2>=3.0  sme_assessor:S503  [after M16]
+   3. M18 Amazon Bedrock & GenAI APIs             8.5h  2027-01-06..2027-01-13  eval 2027-01-15  RT-HANDSON@v2>=3.0  sme_assessor:S503  [after M16]
+   4. M19 Vector Databases & RAG Patterns         8.5h  2027-01-18..2027-01-22  eval 2027-01-27  RT-DEMO@v1>=3.0  poc_manager_and_sme:M902,S503  [after M18]
+   5. M20 Prompt Engineering & LLM Evaluation     5.5h  2027-01-22..2027-01-27  eval 2027-01-29  RT-HANDSON@v2>=3.0  sme_assessor:S503  [after M18]
+   6. M01 Python for Data Engineering             6.5h  2026-12-17..2026-12-28  eval 2026-12-30  RT-HANDSON@v2>=3.0  sme_assessor:S502
+   human review: PoC manager approves plan and any de-scoping proposal; L&D partner to add taxonomy/catalogue entries for ['LangGraph']
+
+====================================================================================================
+  4. LIVE SCHEDULE CHANGES (event-driven) - incl. duplicate + malformed event
+====================================================================================================
+ERROR   [event_listener] event evt-900 dead-lettered: ['missing employee_id', 'payload.weekly_learning_hours must be a number']
+INFO    [event_listener] evt-001 RELEASE_CRUNCH -> PLN-E1001-TR-001 v1->v2; completion 2027-02-02 -> 2027-02-08 (+6d), prereqs ok=True, at_risk=False, 55.7 ms
+INFO    [event_listener] event evt-001 already PROCESSED - skipped (idempotent)
+INFO    [event_listener] evt-002 LEAVE_APPROVED -> PLN-E2002-TR-002 v1->v2; completion 2027-03-01 -> 2027-03-08 (+7d), prereqs ok=True, at_risk=False, 51.0 ms
+INFO    [event_listener] evt-003 POC_DEADLINE_SHIFT -> PLN-E3003-TR-003 v1->v2; completion 2027-01-29 -> 2027-01-29 (+0d), prereqs ok=True, at_risk=True, 63.6 ms
+  evt-900: DEAD_LETTER ['missing employee_id', 'payload.weekly_learning_hours must be a number']
+
+  evt-001 RELEASE_CRUNCH (2026-12-21..2027-01-01) -> PLN-E1001-TR-001 v1->v2 in 55.7 ms
+   completion 2027-02-02 -> 2027-02-08 (+6 d), deadline 2027-02-26 -> 2027-02-26, at risk: False -> False, prerequisites respected: True
+     M05: 2026-12-18..2027-01-05 (eval 2027-01-07)  ->  2026-12-18..2027-01-11 (eval 2027-01-13)  +6 d
+     M23: 2027-01-05..2027-01-08 (eval 2027-01-12)  ->  2027-01-12..2027-01-14 (eval 2027-01-18)  +6 d
+     M09: 2027-01-08..2027-01-14 (eval 2027-01-18)  ->  2027-01-14..2027-01-20 (eval 2027-01-22)  +4 d
+     M10: 2027-01-22..2027-01-29 (eval 2027-02-02)  ->  2027-01-28..2027-02-04 (eval 2027-02-08)  +6 d
+     M07: 2027-01-14..2027-01-21 (eval 2027-01-25)  ->  2027-01-20..2027-01-28 (eval 2027-02-01)  +7 d
+  evt-001: DUPLICATE_SKIPPED
+
+  evt-002 LEAVE_APPROVED (2027-01-11..2027-01-22) -> PLN-E2002-TR-002 v1->v2 in 51.0 ms
+   completion 2027-03-01 -> 2027-03-08 (+7 d), deadline 2027-04-30 -> 2027-04-30, at risk: False -> False, prerequisites respected: True
+     M13: 2027-01-06..2027-02-01 (eval 2027-02-03)  ->  2027-01-06..2027-02-04 (eval 2027-02-08)  +5 d
+     M16: 2027-02-01..2027-02-10 (eval 2027-02-12)  ->  2027-02-05..2027-02-17 (eval 2027-02-19)  +7 d
+     M15: 2027-02-17..2027-02-25 (eval 2027-03-01)  ->  2027-02-24..2027-03-04 (eval 2027-03-08)  +7 d
+     M21: 2027-02-10..2027-02-17 (eval 2027-02-19)  ->  2027-02-17..2027-02-23 (eval 2027-02-25)  +6 d
+
+  evt-003 POC_DEADLINE_SHIFT (2026-12-16..) -> PLN-E3003-TR-003 v1->v2 in 63.6 ms
+   completion 2027-01-29 -> 2027-01-29 (+0 d), deadline 2027-01-29 -> 2027-01-22, at risk: False -> True, prerequisites respected: True
+   PROPOSAL (needs PoC manager approval): Request ~3.0 extra learning h/week from the manager, or pair with SME for ['M19', 'M20']
+   PROPOSAL (needs PoC manager approval): Or move the deadline: projected completion 2027-01-29
+
+====================================================================================================
+  5. HUMAN-IN-THE-LOOP + RBAC (audited)
+====================================================================================================
+PLN-E1001-TR-001 v2: approved by manager:M900
+  manager M901 viewing Rahul's plan (leave reason masked):
+{
+  "employee_id": "E2002",
+  "manager_id": "M901",
+  "plan_id": "PLN-E2002-TR-002",
+  "version": 2,
+  "track": "promotion",
+  "modules": [
+    "M08",
+    "M13",
+    "M14",
+    "M16",
+    "M15",
+    "M21"
+  ],
+  "completion_date": "2027-03-08",
+  "leave_reason": "***",
+  "reviewer_private_notes": "calibration notes"
+}
+  manager M900 viewing Rahul's plan (not their report):
+ACCESS DENIED: manager:M900 cannot read plan for E2002 (scope=direct_reports)
+  audit entries: 3
+
+====================================================================================================
+  6. ON-DEMAND (online feature store) + MONITORING
+====================================================================================================
+INFO    [on_demand] E3003: plan PLN-E3003-TR-003 v2 in 316.19 ms (features from online_store)
+  {"employee_id": "E3003", "plan_id": "PLN-E3003-TR-003", "version": 2, "feature_source": "online_store", "latency_ms": 316.19, "modules": ["M16", "M17", "M18", "M19", "M20", "M01"], "completion": "2027-01-29"}
+  ok    feature_drift                PSI(jd_fitment_score) = 0.0 (threshold 0.2)
+  ok    jd_evolution                 active JD fingerprints changed = 0 (threshold 0)
+  ok    promotion_bar_change         competency matrix fingerprint changed = 0 (threshold 0)
+  ok    new_tech_stack               OOV rate of PoC target stack = 0.143 (threshold 0.15)
+  FIRED jd_gap_from_week1            share of Week-1 expectations not in JD = 0.429 (threshold 0)
+  ok    schedule_slippage            mean completion shift per schedule event (days) = 4.33 (threshold 10)
+  ok    effort_model_concept_drift   backtest MAE vs naive baseline = 0.0563 (threshold 0.1733)
+  ok    fairness_parity              four-fifths + counterfactual invariance = 1 (threshold 1)
+  fairness: fitment by shift ratio 0.9523, capacity by shift ratio 0.9554, counterfactual invariance True
+
+====================================================================================================
+  7. Dashboard
+====================================================================================================
+   outputs/dashboard.html

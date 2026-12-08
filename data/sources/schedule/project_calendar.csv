@@ -1,0 +1,5 @@
+calendar_id,team,event_type,start,end,load_factor,employees,title
+CAL-01,finance-pods,quarter_end_close,2026-12-28,2027-01-06,0.5,E1001,Q3 FY27 close support
+CAL-02,core-lakehouse,release,2027-01-18,2027-01-22,0.5,E2002,Lakehouse 4.2 release
+CAL-03,claims-innovation,poc_milestone,2027-01-07,2027-01-07,0.0,E3003,PoC mid-point demo
+CAL-04,claims-innovation,poc_demo,2027-01-29,2027-01-29,0.0,E3003,PoC go/no-go demo

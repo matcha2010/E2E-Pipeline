@@ -1,0 +1,4 @@
+employee_id,project,role,start,end,skills_used,delivery_rating
+E2002,Spark 3 migration,tech lead,2024-03-01,2024-09-30,spark;airflow,4
+E2002,Finance lakehouse,engineer,2025-01-10,2025-12-15,data_modeling;spark;stakeholder_comms,4
+E3003,Claims intake v2,engineer,2023-04-01,2024-02-28,java_spring;kafka,4

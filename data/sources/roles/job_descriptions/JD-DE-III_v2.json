@@ -1,0 +1,51 @@
+{
+  "jd_id": "JD-DE-III",
+  "role_id": "DE-III",
+  "title": "Senior Data Engineer",
+  "jd_version": "v2",
+  "effective_from": "2026-04-01",
+  "status": "active",
+  "summary": "Lead design of lakehouse data systems, mentor engineers, own platform cost and reliability, review designs and code.",
+  "required_skills": [
+    {
+      "skill_id": "spark",
+      "level": 4,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "airflow",
+      "level": 4,
+      "weight": 0.8
+    },
+    {
+      "skill_id": "data_modeling",
+      "level": 4,
+      "weight": 0.9
+    },
+    {
+      "skill_id": "system_design",
+      "level": 4,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "mentoring",
+      "level": 3,
+      "weight": 0.8
+    },
+    {
+      "skill_id": "cost_optimization",
+      "level": 3,
+      "weight": 0.7
+    },
+    {
+      "skill_id": "code_review",
+      "level": 4,
+      "weight": 0.6
+    },
+    {
+      "skill_id": "stakeholder_comms",
+      "level": 3,
+      "weight": 0.6
+    }
+  ]
+}

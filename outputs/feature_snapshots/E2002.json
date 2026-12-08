@@ -1,0 +1,150 @@
+{
+  "skill_gap_vector": {
+    "system_design": {
+      "required": 4,
+      "current": 3,
+      "gap": 1,
+      "weight": 1.0,
+      "origin": "competency_matrix",
+      "evidence": "appraisal"
+    },
+    "spark": {
+      "required": 4,
+      "current": 4,
+      "gap": 0,
+      "weight": 1.0,
+      "origin": "competency_matrix",
+      "evidence": "appraisal"
+    },
+    "data_modeling": {
+      "required": 4,
+      "current": 3,
+      "gap": 1,
+      "weight": 0.9,
+      "origin": "competency_matrix",
+      "evidence": "appraisal"
+    },
+    "airflow": {
+      "required": 4,
+      "current": 4,
+      "gap": 0,
+      "weight": 0.8,
+      "origin": "competency_matrix",
+      "evidence": "appraisal"
+    },
+    "mentoring": {
+      "required": 3,
+      "current": 2,
+      "gap": 1,
+      "weight": 0.8,
+      "origin": "competency_matrix",
+      "evidence": "appraisal"
+    },
+    "cost_optimization": {
+      "required": 3,
+      "current": 2,
+      "gap": 1,
+      "weight": 0.7,
+      "origin": "competency_matrix",
+      "evidence": "appraisal"
+    },
+    "code_review": {
+      "required": 4,
+      "current": 3,
+      "gap": 1,
+      "weight": 0.6,
+      "origin": "competency_matrix",
+      "evidence": "appraisal"
+    },
+    "stakeholder_comms": {
+      "required": 3,
+      "current": 3,
+      "gap": 0,
+      "weight": 0.6,
+      "origin": "competency_matrix",
+      "evidence": "appraisal"
+    }
+  },
+  "jd_fitment_score": 0.8242,
+  "weighted_gap_index": 0.1702,
+  "interview_strength": null,
+  "improvement_severity": null,
+  "unsaid_responsibility_delta": null,
+  "appraisal_trend": 0.35,
+  "promotion_readiness_gap": 0.1702,
+  "feedback_360_conflict": [
+    "stakeholder_comms"
+  ],
+  "stack_delta": null,
+  "weekly_capacity_hours": [
+    {
+      "week_start": "2026-12-14",
+      "hours": 2.0
+    },
+    {
+      "week_start": "2026-12-21",
+      "hours": 4.8
+    },
+    {
+      "week_start": "2026-12-28",
+      "hours": 0.0
+    },
+    {
+      "week_start": "2027-01-04",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-01-11",
+      "hours": 2.0
+    },
+    {
+      "week_start": "2027-01-18",
+      "hours": 3.0
+    },
+    {
+      "week_start": "2027-01-25",
+      "hours": 1.6
+    },
+    {
+      "week_start": "2027-02-01",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-02-08",
+      "hours": 2.0
+    },
+    {
+      "week_start": "2027-02-15",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-02-22",
+      "hours": 2.0
+    },
+    {
+      "week_start": "2027-03-01",
+      "hours": 6.0
+    }
+  ],
+  "high_load_windows": [
+    {
+      "start": "2026-12-28",
+      "end": "2026-12-31",
+      "type": "planned_leave",
+      "load_factor": 0.0
+    },
+    {
+      "start": "2027-01-18",
+      "end": "2027-01-22",
+      "type": "release",
+      "load_factor": 0.5
+    }
+  ],
+  "ramp_urgency": {
+    "hours_needed": 34.0,
+    "capacity_to_deadline": 72.6,
+    "urgency": 0.468,
+    "deadline": "2027-04-30"
+  },
+  "learning_velocity": 0
+}

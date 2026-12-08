@@ -1,0 +1,24 @@
+skill_id,name,category,synonyms
+python,Python,technical,python;pandas;py
+sql,SQL,technical,sql;t-sql;postgresql;mysql;query tuning
+spark,Apache Spark,technical,spark;pyspark;databricks
+airflow,Workflow Orchestration (Airflow),technical,airflow;orchestration;dag;dags;scheduler
+data_modeling,Data Modeling,technical,data modeling;data modelling;dimensional modeling;star schema;kimball
+dbt,dbt,technical,dbt
+aws_core,AWS Core Services,cloud,aws;s3;ec2;iam;cloudwatch
+aws_serverless,AWS Serverless (Lambda / Step Functions),cloud,lambda;step functions;serverless;api gateway
+aws_bedrock,Amazon Bedrock / GenAI APIs,cloud,bedrock;genai;foundation model;llm api
+vector_db,Vector Databases & RAG,technical,vector database;vector db;rag;embeddings;opensearch vector;pgvector
+prompt_engineering,Prompt Engineering & LLM Evaluation,technical,prompt engineering;prompting;llm evaluation;guardrails
+java_spring,Java / Spring Boot,technical,java;spring boot;spring
+kafka,Kafka Streaming,technical,kafka;event streaming;streaming
+data_quality,Data Quality Engineering,technical,data quality;great expectations;dq-lite;validation cli;validation
+informatica_legacy,Legacy Informatica PowerCenter,technical,informatica;powercenter
+incident_handoff,On-call & Incident Handoff,process,on-call;oncall;incident;handoff;pagerduty;runbook
+stakeholder_comms,Stakeholder Communication,behavioural,stakeholder;status email;status update;communication
+system_design,Data System Design,technical,system design;architecture;design review
+mentoring,Mentoring & Coaching,leadership,mentoring;mentor;coaching
+cost_optimization,Cloud Cost Optimisation (FinOps),cloud,cost optimization;cost optimisation;finops;cloud cost
+code_review,Code Review & Standards,process,code review;pull request;coding standards
+terraform,Infrastructure as Code (Terraform),cloud,terraform;infrastructure as code;iac
+security_compliance,Security & DPDP Compliance,process,dpdp;compliance;secure data handling;pii

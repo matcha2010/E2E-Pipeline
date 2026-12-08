@@ -1,0 +1,64 @@
+{
+  "candidate_id": "E1001",
+  "requisition_id": "REQ-2026-311",
+  "interview_date": "2026-10-28",
+  "jd_ref": "JD-DE-II v2",
+  "panel": [
+    {
+      "interviewer_id": "S501",
+      "round": "technical",
+      "recommendation": "hire",
+      "overall_rating": 4,
+      "positives": [
+        {
+          "skill_id": "spark",
+          "evidence": "Explained partitioning and skew handling clearly",
+          "strength": 4
+        },
+        {
+          "skill_id": "python",
+          "evidence": "Clean, tested solution to the coding exercise",
+          "strength": 4
+        },
+        {
+          "skill_id": "sql",
+          "evidence": "Window functions without hints",
+          "strength": 4
+        }
+      ],
+      "improvements": [
+        {
+          "skill_id": "airflow",
+          "note": "Limited production orchestration; unclear on retries/backfills",
+          "severity": 3
+        },
+        {
+          "skill_id": "data_modeling",
+          "note": "Struggled with SCD2 design trade-offs",
+          "severity": 2
+        }
+      ]
+    },
+    {
+      "interviewer_id": "M900",
+      "round": "managerial",
+      "recommendation": "hire",
+      "overall_rating": 4,
+      "positives": [
+        {
+          "skill_id": "stakeholder_comms",
+          "evidence": "Structured answers, good listener",
+          "strength": 3
+        }
+      ],
+      "improvements": [
+        {
+          "skill_id": "data_quality",
+          "note": "No experience with formal validation gates",
+          "severity": 2
+        }
+      ]
+    }
+  ],
+  "private_notes": "Candidate asked about maternity policy; not relevant to assessment."
+}

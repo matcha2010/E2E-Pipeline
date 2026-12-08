@@ -1,0 +1,491 @@
+{
+  "plan": {
+    "plan_id": "PLN-E2002-TR-002",
+    "employee_id": "E2002",
+    "manager_id": "M901",
+    "request_id": "TR-002",
+    "track": "promotion",
+    "target_role": "DE-III",
+    "target_jd_version": "v2",
+    "deadline": "2027-04-30",
+    "as_of": "2026-12-07",
+    "status": "DRAFT_PENDING_APPROVAL",
+    "rules_version": "3.0.2",
+    "effort_model_version": "60ba43681fa16772",
+    "capacity_source": "hrms_feed",
+    "feature_snapshot": {
+      "jd_fitment_score": 0.8242,
+      "weighted_gap_index": 0.1702,
+      "interview_strength": null,
+      "improvement_severity": null,
+      "unsaid_responsibility_delta": null,
+      "appraisal_trend": 0.35,
+      "promotion_readiness_gap": 0.1702,
+      "feedback_360_conflict": [
+        "stakeholder_comms"
+      ],
+      "stack_delta": null,
+      "ramp_urgency": {
+        "hours_needed": 34.0,
+        "capacity_to_deadline": 72.6,
+        "urgency": 0.468,
+        "deadline": "2027-04-30"
+      }
+    },
+    "gaps": {
+      "system_design": {
+        "required": 4,
+        "current": 3,
+        "gap": 1,
+        "weight": 1.0,
+        "origin": "competency_matrix",
+        "evidence": "appraisal"
+      },
+      "data_modeling": {
+        "required": 4,
+        "current": 3,
+        "gap": 1,
+        "weight": 0.9,
+        "origin": "competency_matrix",
+        "evidence": "appraisal"
+      },
+      "mentoring": {
+        "required": 3,
+        "current": 2,
+        "gap": 1,
+        "weight": 0.8,
+        "origin": "competency_matrix",
+        "evidence": "appraisal"
+      },
+      "cost_optimization": {
+        "required": 3,
+        "current": 2,
+        "gap": 1,
+        "weight": 0.7,
+        "origin": "competency_matrix",
+        "evidence": "appraisal"
+      },
+      "code_review": {
+        "required": 4,
+        "current": 3,
+        "gap": 1,
+        "weight": 0.6,
+        "origin": "competency_matrix",
+        "evidence": "appraisal"
+      }
+    },
+    "modules": [
+      {
+        "seq": 1,
+        "module_id": "M08",
+        "title": "Lakehouse Data Modeling at Scale",
+        "skill_id": "data_modeling",
+        "target_level": 4,
+        "optional": false,
+        "est_hours": 5.0,
+        "base_hours": 6.0,
+        "prerequisites": [],
+        "why": "gap",
+        "gap_origin": "competency_matrix",
+        "priority": 0.9,
+        "evaluation": {
+          "task": "Present a lakehouse modelling standard for a new domain to the design review panel.",
+          "assessment_type": "design_review",
+          "rubric_template": "RT-DESIGN@v2",
+          "criteria": [
+            {
+              "name": "Requirements & constraints captured",
+              "weight": 0.25
+            },
+            {
+              "name": "Trade-off reasoning",
+              "weight": 0.3
+            },
+            {
+              "name": "Failure modes & operability",
+              "weight": 0.25
+            },
+            {
+              "name": "Communication of the design",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.25,
+          "pass_rule": "weighted score >= 3.25 AND no criterion scored 1",
+          "reviewer": {
+            "role": "sme_panel",
+            "reviewer_ids": [
+              "S501",
+              "M901"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 2,
+        "module_id": "M13",
+        "title": "Data System Design Studio",
+        "skill_id": "system_design",
+        "target_level": 4,
+        "optional": false,
+        "est_hours": 10.0,
+        "base_hours": 12.0,
+        "prerequisites": [
+          "M08"
+        ],
+        "why": "gap",
+        "gap_origin": "competency_matrix",
+        "priority": 1.0,
+        "evaluation": {
+          "task": "Lead a design review for a multi-team data product; panel scores the design doc.",
+          "assessment_type": "design_review",
+          "rubric_template": "RT-DESIGN@v2",
+          "criteria": [
+            {
+              "name": "Requirements & constraints captured",
+              "weight": 0.25
+            },
+            {
+              "name": "Trade-off reasoning",
+              "weight": 0.3
+            },
+            {
+              "name": "Failure modes & operability",
+              "weight": 0.25
+            },
+            {
+              "name": "Communication of the design",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.25,
+          "pass_rule": "weighted score >= 3.25 AND no criterion scored 1",
+          "reviewer": {
+            "role": "sme_panel",
+            "reviewer_ids": [
+              "S501",
+              "M901"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 3,
+        "module_id": "M14",
+        "title": "Mentoring & Coaching for Senior Engineers",
+        "skill_id": "mentoring",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 5.0,
+        "base_hours": 6.0,
+        "prerequisites": [],
+        "why": "gap",
+        "gap_origin": "competency_matrix",
+        "priority": 0.8,
+        "evaluation": {
+          "task": "Run a 4-week mentoring engagement with a junior engineer; mentee and manager feedback captured.",
+          "assessment_type": "case_study",
+          "rubric_template": "RT-CASE@v1",
+          "criteria": [
+            {
+              "name": "Clarity & structure",
+              "weight": 0.35
+            },
+            {
+              "name": "Audience awareness",
+              "weight": 0.35
+            },
+            {
+              "name": "Evidence of impact",
+              "weight": 0.3
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.25,
+          "pass_rule": "weighted score >= 3.25 AND no criterion scored 1",
+          "reviewer": {
+            "role": "reporting_manager",
+            "reviewer_ids": [
+              "M901"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 4,
+        "module_id": "M16",
+        "title": "AWS Core Services Bootcamp",
+        "skill_id": "aws_core",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 6.5,
+        "base_hours": 8.0,
+        "prerequisites": [],
+        "why": "prerequisite of M15",
+        "gap_origin": "catalogue_prerequisite",
+        "priority": 0.71,
+        "evaluation": {
+          "task": "Provision a least-privilege S3 + IAM setup with CloudWatch alarms via the console and CLI.",
+          "assessment_type": "hands_on",
+          "rubric_template": "RT-HANDSON@v2",
+          "criteria": [
+            {
+              "name": "Functional correctness",
+              "weight": 0.4
+            },
+            {
+              "name": "Code quality & tests",
+              "weight": 0.2
+            },
+            {
+              "name": "Performance & efficiency",
+              "weight": 0.2
+            },
+            {
+              "name": "Documentation & handover",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.25,
+          "pass_rule": "weighted score >= 3.25 AND no criterion scored 1",
+          "reviewer": {
+            "role": "sme_assessor",
+            "reviewer_ids": [
+              "S503"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 5,
+        "module_id": "M15",
+        "title": "FinOps: Cloud Cost Optimisation for Data Platforms",
+        "skill_id": "cost_optimization",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 5.0,
+        "base_hours": 6.0,
+        "prerequisites": [
+          "M16"
+        ],
+        "why": "gap",
+        "gap_origin": "competency_matrix",
+        "priority": 0.7,
+        "evaluation": {
+          "task": "Produce a cost-reduction proposal with >=15% projected savings backed by usage data.",
+          "assessment_type": "hands_on",
+          "rubric_template": "RT-HANDSON@v2",
+          "criteria": [
+            {
+              "name": "Functional correctness",
+              "weight": 0.4
+            },
+            {
+              "name": "Code quality & tests",
+              "weight": 0.2
+            },
+            {
+              "name": "Performance & efficiency",
+              "weight": 0.2
+            },
+            {
+              "name": "Documentation & handover",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.25,
+          "pass_rule": "weighted score >= 3.25 AND no criterion scored 1",
+          "reviewer": {
+            "role": "sme_assessor",
+            "reviewer_ids": [
+              "S505"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 6,
+        "module_id": "M21",
+        "title": "Code Review Excellence",
+        "skill_id": "code_review",
+        "target_level": 4,
+        "optional": false,
+        "est_hours": 3.5,
+        "base_hours": 4.0,
+        "prerequisites": [],
+        "why": "gap",
+        "gap_origin": "competency_matrix",
+        "priority": 0.6,
+        "evaluation": {
+          "task": "Review five real pull requests; reviews audited against the team standard by an SME.",
+          "assessment_type": "case_study",
+          "rubric_template": "RT-CASE@v1",
+          "criteria": [
+            {
+              "name": "Clarity & structure",
+              "weight": 0.35
+            },
+            {
+              "name": "Audience awareness",
+              "weight": 0.35
+            },
+            {
+              "name": "Evidence of impact",
+              "weight": 0.3
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.25,
+          "pass_rule": "weighted score >= 3.25 AND no criterion scored 1",
+          "reviewer": {
+            "role": "reporting_manager",
+            "reviewer_ids": [
+              "M901"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      }
+    ],
+    "waived_prerequisites": [
+      {
+        "module_id": "M04",
+        "for": "M13",
+        "why": "evidence spark>=4"
+      },
+      {
+        "module_id": "M07",
+        "for": "M08",
+        "why": "evidence data_modeling>=3"
+      }
+    ],
+    "catalog_gaps": [],
+    "references": [],
+    "total_hours": 35.0,
+    "human_review": [
+      "Reporting manager approves plan",
+      "Promotion committee sees evidence only; decision is human",
+      "Manager to review conflicting 360 feedback on ['stakeholder_comms']"
+    ],
+    "must_not_do": [
+      "Never approve or reject a promotion - output is developmental evidence for the committee only.",
+      "Never fail or extend probation - rubric results go to the manager for human sign-off.",
+      "Never use gender, shift pattern, leave or medical information to score readiness.",
+      "Never expose interview notes, committee inputs or leave reasons outside the RBAC policy.",
+      "Never auto-publish a changed plan *scope*; only timeline shifts are auto-applied (with notification)."
+    ],
+    "plan_hash": "8eff3ea2b197d217"
+  },
+  "timeline": {
+    "plan_id": "PLN-E2002-TR-002",
+    "items": [
+      {
+        "module_id": "M08",
+        "start": "2026-12-14",
+        "end": "2026-12-23",
+        "eval_date": "2027-01-04",
+        "hours": 5.0,
+        "prerequisites": [],
+        "optional": false
+      },
+      {
+        "module_id": "M13",
+        "start": "2027-01-06",
+        "end": "2027-02-01",
+        "eval_date": "2027-02-03",
+        "hours": 10.0,
+        "prerequisites": [
+          "M08"
+        ],
+        "optional": false
+      },
+      {
+        "module_id": "M14",
+        "start": "2026-12-23",
+        "end": "2027-01-06",
+        "eval_date": "2027-01-08",
+        "hours": 5.0,
+        "prerequisites": [],
+        "optional": false
+      },
+      {
+        "module_id": "M16",
+        "start": "2027-02-01",
+        "end": "2027-02-10",
+        "eval_date": "2027-02-12",
+        "hours": 6.5,
+        "prerequisites": [],
+        "optional": false
+      },
+      {
+        "module_id": "M15",
+        "start": "2027-02-17",
+        "end": "2027-02-25",
+        "eval_date": "2027-03-01",
+        "hours": 5.0,
+        "prerequisites": [
+          "M16"
+        ],
+        "optional": false
+      },
+      {
+        "module_id": "M21",
+        "start": "2027-02-10",
+        "end": "2027-02-17",
+        "eval_date": "2027-02-19",
+        "hours": 3.5,
+        "prerequisites": [],
+        "optional": false
+      }
+    ],
+    "completion_date": "2027-03-01",
+    "deadline": "2027-04-30",
+    "at_risk": false,
+    "proposals": [],
+    "capacity_hours_used": 35.0,
+    "zero_capacity_workdays": 4,
+    "invariants": {
+      "prerequisites_respected": true,
+      "violations": []
+    }
+  }
+}

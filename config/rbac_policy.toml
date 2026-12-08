@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------------------
+# Role-based access policy (DPDP Act 2023 + enterprise HR governance)
+#
+# scope:
+#   self          -> only rows where employee_id == requester's own id
+#   direct_reports-> rows for employees whose manager_id == requester id
+#   assigned      -> rows where the requester is the designated reviewer
+#   all           -> every row (still purpose-bound and audited)
+#   none          -> no access
+# masked_fields lists columns replaced by "***" for that role even when the
+# row itself is visible (field-level minimisation).
+# ---------------------------------------------------------------------------
+
+policy_version = "1.2.0"
+
+[roles.employee]
+description = "Learner viewing their own plan"
+plan = "self"
+rubric = "self"
+schedule_detail = "self"
+interview_notes = "none"
+promotion_committee_inputs = "none"
+feedback_360 = "none"           # sees aggregated themes only via plan rationale
+features = "self"
+masked_fields = ["reviewer_private_notes"]
+
+[roles.manager]
+description = "Reporting / hiring / PoC manager - reviews and approves plans"
+plan = "direct_reports"
+rubric = "direct_reports"
+schedule_detail = "direct_reports"
+interview_notes = "direct_reports"
+promotion_committee_inputs = "none"
+feedback_360 = "direct_reports"
+features = "direct_reports"
+masked_fields = ["leave_reason", "medical_flag"]
+
+[roles.ld_partner]
+description = "L&D partner - curates catalogue, monitors plan health"
+plan = "all"
+rubric = "all"
+schedule_detail = "all"
+interview_notes = "none"
+promotion_committee_inputs = "none"
+feedback_360 = "none"
+features = "all"
+masked_fields = ["leave_reason", "medical_flag", "calendar_event_title"]
+
+[roles.sme_assessor]
+description = "Subject matter expert scoring rubric checkpoints"
+plan = "assigned"
+rubric = "assigned"
+schedule_detail = "none"
+interview_notes = "none"
+promotion_committee_inputs = "none"
+feedback_360 = "none"
+features = "none"
+masked_fields = ["leave_reason", "medical_flag", "calendar_event_title"]
+
+[roles.promotion_committee]
+description = "Committee - sees committee inputs; decision stays human"
+plan = "all"
+rubric = "all"
+schedule_detail = "none"
+interview_notes = "none"
+promotion_committee_inputs = "all"
+feedback_360 = "all"
+features = "all"
+masked_fields = ["leave_reason", "medical_flag"]
+
+[roles.hr_admin]
+description = "HR operations - full access for statutory purposes, every read audited"
+plan = "all"
+rubric = "all"
+schedule_detail = "all"
+interview_notes = "all"
+promotion_committee_inputs = "all"
+feedback_360 = "all"
+features = "all"
+masked_fields = []
+
+[roles.platform_engineer]
+description = "Data platform operator - pipeline health only, never content"
+plan = "none"
+rubric = "none"
+schedule_detail = "none"
+interview_notes = "none"
+promotion_committee_inputs = "none"
+feedback_360 = "none"
+features = "none"
+masked_fields = []

@@ -1,0 +1,5 @@
+request_id,employee_id,track,target_role_id,target_jd_version,requested_by,requested_at,deadline,brief_ref,matrix_version
+TR-001,E1001,onboarding,DE-II,v3,M900,2026-12-05,2027-02-26,,
+TR-002,E2002,promotion,DE-III,v2,M901,2026-12-01,2027-04-30,,cm-2026.1
+TR-003,E3003,work_stack_shift,BE-II,v1,M902,2026-12-06,2027-01-29,POC-077_claims_genai.md,
+TR-004,E4004,onboarding,DE-II,,M900,2026-12-06,2027-02-26,,

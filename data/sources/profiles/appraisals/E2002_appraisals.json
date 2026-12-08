@@ -1,0 +1,62 @@
+[
+  {
+    "employee_id": "E2002",
+    "cycle": "2023-H2",
+    "review_date": "2024-01-20",
+    "overall_rating": 3.4,
+    "competency_ratings": {
+      "spark": 3,
+      "airflow": 3,
+      "data_modeling": 3,
+      "system_design": 2,
+      "mentoring": 2,
+      "code_review": 3
+    },
+    "manager_comments": "Reliable delivery; should take more design ownership."
+  },
+  {
+    "employee_id": "E2002",
+    "cycle": "2024-H2",
+    "review_date": "2025-01-18",
+    "overall_rating": 3.8,
+    "competency_ratings": {
+      "spark": 4,
+      "airflow": 3,
+      "data_modeling": 3,
+      "system_design": 3,
+      "mentoring": 2,
+      "code_review": 3,
+      "cost_optimization": 1
+    },
+    "manager_comments": "Led Spark migration; mentoring still informal."
+  },
+  {
+    "employee_id": "E2002",
+    "cycle": "2025-H2",
+    "review_date": "2026-01-22",
+    "overall_rating": 4.1,
+    "competency_ratings": {
+      "spark": 4,
+      "airflow": 4,
+      "data_modeling": 3,
+      "system_design": 3,
+      "mentoring": 2,
+      "code_review": 3,
+      "cost_optimization": 2,
+      "stakeholder_comms": 3
+    },
+    "manager_comments": "Ready for larger scope; needs design leadership and cost ownership evidence."
+  },
+  {
+    "employee_id": "E2002",
+    "cycle": "2026-H2",
+    "review_date": "2027-01-21",
+    "overall_rating": 4.6,
+    "competency_ratings": {
+      "system_design": 4,
+      "mentoring": 3,
+      "cost_optimization": 3
+    },
+    "manager_comments": "DRAFT - pre-filled by manager, not yet calibrated."
+  }
+]

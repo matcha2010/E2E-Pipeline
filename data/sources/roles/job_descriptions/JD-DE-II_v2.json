@@ -1,0 +1,36 @@
+{
+  "jd_id": "JD-DE-II",
+  "role_id": "DE-II",
+  "title": "Data Engineer II",
+  "jd_version": "v2",
+  "effective_from": "2025-03-01",
+  "status": "superseded",
+  "summary": "Build and operate batch data pipelines on Spark and Airflow for finance and operations analytics.",
+  "required_skills": [
+    {
+      "skill_id": "python",
+      "level": 3,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "sql",
+      "level": 3,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "spark",
+      "level": 3,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "airflow",
+      "level": 3,
+      "weight": 0.8
+    },
+    {
+      "skill_id": "data_modeling",
+      "level": 2,
+      "weight": 0.6
+    }
+  ]
+}

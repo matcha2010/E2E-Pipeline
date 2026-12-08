@@ -1,0 +1,5 @@
+VIKRAM MALHOTRA
+Aadhaar: [DEMO_AADHAAR]   PAN: [DEMO_PAN]   DOB: [DEMO_DOB]
+Phone: [DEMO_PHONE]   Bank A/C: [DEMO_BANK_ACCOUNT]
+
+Data engineer with 5 years of Spark and SQL. Python expert. Airflow.

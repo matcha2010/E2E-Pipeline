@@ -1,0 +1,22 @@
+{
+  "changed_modules": [],
+  "unchanged": 6,
+  "old_completion": "2027-01-29",
+  "new_completion": "2027-01-29",
+  "completion_shift_days": 0,
+  "max_checkpoint_slip_days": 0,
+  "old_deadline": "2027-01-29",
+  "new_deadline": "2027-01-22",
+  "at_risk_before": false,
+  "at_risk_after": true,
+  "prerequisites_respected": true,
+  "event_id": "evt-003",
+  "event_type": "POC_DEADLINE_SHIFT",
+  "effective_from": "2026-12-16",
+  "effective_to": null,
+  "payload": {
+    "new_deadline": "2027-01-22",
+    "previous_deadline": "2027-01-29",
+    "note": "Claims leadership pulled the go/no-go demo forward one week"
+  }
+}

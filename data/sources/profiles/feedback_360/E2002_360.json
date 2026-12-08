@@ -1,0 +1,44 @@
+{
+  "employee_id": "E2002",
+  "collected_at": "2026-11-15",
+  "cycle": "2026-promo",
+  "raters": [
+    {
+      "rater_role": "manager",
+      "ratings": {
+        "system_design": 3,
+        "mentoring": 2,
+        "stakeholder_comms": 4,
+        "code_review": 3
+      }
+    },
+    {
+      "rater_role": "peer",
+      "ratings": {
+        "system_design": 3,
+        "mentoring": 3,
+        "stakeholder_comms": 5,
+        "code_review": 4
+      }
+    },
+    {
+      "rater_role": "peer",
+      "ratings": {
+        "system_design": 4,
+        "mentoring": 2,
+        "stakeholder_comms": 4,
+        "code_review": 3
+      }
+    },
+    {
+      "rater_role": "skip_level_stakeholder",
+      "ratings": {
+        "system_design": 3,
+        "mentoring": 2,
+        "stakeholder_comms": 1,
+        "code_review": 3
+      },
+      "comment": "Escalations from finance were not communicated proactively during the Q3 incident."
+    }
+  ]
+}

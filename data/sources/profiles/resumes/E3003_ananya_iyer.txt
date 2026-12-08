@@ -1,0 +1,15 @@
+ANANYA IYER
+Chennai | ananya.iyer@acme-corp.example
+
+SUMMARY
+Backend engineer, 6 years building Java Spring Boot microservices for claims processing.
+
+EXPERIENCE
+Backend Engineer II, Acme Corp Claims Platform (2021-present)
+- Designed Spring Boot services handling 5k claims/minute; 6 years of Java.
+- Event streaming with Kafka; consumer groups and idempotent processing.
+- Deployed services to AWS using S3 and EC2 (basic); IAM managed by platform team.
+- Some Python scripting for test-data generation.
+
+SKILLS
+Java (expert), Spring Boot, Kafka, PostgreSQL, SQL, AWS (basic), Python (basic), Docker

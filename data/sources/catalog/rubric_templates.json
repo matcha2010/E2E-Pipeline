@@ -1,0 +1,140 @@
+{
+  "templates": [
+    {
+      "template_id": "RT-HANDSON",
+      "version": "v2",
+      "status": "active",
+      "assessment_type": "hands_on",
+      "reviewer_role": "sme_assessor",
+      "criteria": [
+        {
+          "name": "Functional correctness",
+          "weight": 0.4
+        },
+        {
+          "name": "Code quality & tests",
+          "weight": 0.2
+        },
+        {
+          "name": "Performance & efficiency",
+          "weight": 0.2
+        },
+        {
+          "name": "Documentation & handover",
+          "weight": 0.2
+        }
+      ]
+    },
+    {
+      "template_id": "RT-HANDSON",
+      "version": "v1",
+      "status": "retired",
+      "assessment_type": "hands_on",
+      "reviewer_role": "sme_assessor",
+      "criteria": [
+        {
+          "name": "Task completed",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "template_id": "RT-DESIGN",
+      "version": "v2",
+      "status": "active",
+      "assessment_type": "design_review",
+      "reviewer_role": "sme_panel",
+      "criteria": [
+        {
+          "name": "Requirements & constraints captured",
+          "weight": 0.25
+        },
+        {
+          "name": "Trade-off reasoning",
+          "weight": 0.3
+        },
+        {
+          "name": "Failure modes & operability",
+          "weight": 0.25
+        },
+        {
+          "name": "Communication of the design",
+          "weight": 0.2
+        }
+      ]
+    },
+    {
+      "template_id": "RT-SHADOW",
+      "version": "v1",
+      "status": "active",
+      "assessment_type": "shadowing",
+      "reviewer_role": "reporting_manager",
+      "criteria": [
+        {
+          "name": "Runbook steps executed correctly",
+          "weight": 0.5
+        },
+        {
+          "name": "Escalation judgement",
+          "weight": 0.3
+        },
+        {
+          "name": "Handoff notes quality",
+          "weight": 0.2
+        }
+      ]
+    },
+    {
+      "template_id": "RT-CASE",
+      "version": "v1",
+      "status": "active",
+      "assessment_type": "case_study",
+      "reviewer_role": "reporting_manager",
+      "criteria": [
+        {
+          "name": "Clarity & structure",
+          "weight": 0.35
+        },
+        {
+          "name": "Audience awareness",
+          "weight": 0.35
+        },
+        {
+          "name": "Evidence of impact",
+          "weight": 0.3
+        }
+      ]
+    },
+    {
+      "template_id": "RT-DEMO",
+      "version": "v1",
+      "status": "active",
+      "assessment_type": "poc_demo",
+      "reviewer_role": "poc_manager_and_sme",
+      "criteria": [
+        {
+          "name": "Working end-to-end demo",
+          "weight": 0.4
+        },
+        {
+          "name": "Architecture fit & security",
+          "weight": 0.25
+        },
+        {
+          "name": "Measured quality (eval metrics)",
+          "weight": 0.2
+        },
+        {
+          "name": "Risks & limitations stated",
+          "weight": 0.15
+        }
+      ]
+    }
+  ],
+  "scale": {
+    "1": "Not yet - needs significant support",
+    "2": "Developing - partially meets with guidance",
+    "3": "Proficient - meets independently",
+    "4": "Advanced - exceeds; could teach others"
+  }
+}

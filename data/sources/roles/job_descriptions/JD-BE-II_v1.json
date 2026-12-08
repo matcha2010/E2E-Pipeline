@@ -1,0 +1,36 @@
+{
+  "jd_id": "JD-BE-II",
+  "role_id": "BE-II",
+  "title": "Backend Engineer II",
+  "jd_version": "v1",
+  "effective_from": "2025-01-15",
+  "status": "active",
+  "summary": "Build Java Spring Boot microservices with Kafka eventing and relational stores, deployed on AWS.",
+  "required_skills": [
+    {
+      "skill_id": "java_spring",
+      "level": 4,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "sql",
+      "level": 3,
+      "weight": 0.8
+    },
+    {
+      "skill_id": "kafka",
+      "level": 3,
+      "weight": 0.8
+    },
+    {
+      "skill_id": "aws_core",
+      "level": 2,
+      "weight": 0.5
+    },
+    {
+      "skill_id": "code_review",
+      "level": 3,
+      "weight": 0.5
+    }
+  ]
+}

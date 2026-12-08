@@ -1,0 +1,18 @@
+PRIYA NAIR
+Bengaluru | priya.nair.personal@example.com | [DEMO_PHONE]
+
+SUMMARY
+Data engineer with 4 years of experience building batch pipelines for retail analytics.
+
+EXPERIENCE
+Data Engineer, ShopKart Analytics (2022-2026)
+- Built 30+ PySpark jobs on Databricks processing 2 TB/day; 4 years of Python and advanced SQL.
+- Wrote complex SQL with window functions and query tuning on PostgreSQL.
+- Scheduled jobs with cron and a basic Airflow setup (2 DAGs, maintained by platform team).
+- Contributed to a star schema for sales reporting.
+
+Associate Engineer, InfoServe (2021-2022)
+- Python scripting and pandas data cleaning; unit testing with pytest.
+
+SKILLS
+Python (advanced), SQL (advanced), PySpark, Databricks, Airflow (basic), Git, Docker

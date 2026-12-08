@@ -1,0 +1,73 @@
+{
+  "changed_modules": [
+    {
+      "module_id": "M05",
+      "old_start": "2026-12-18",
+      "new_start": "2026-12-18",
+      "old_end": "2027-01-05",
+      "new_end": "2027-01-11",
+      "old_eval": "2027-01-07",
+      "new_eval": "2027-01-13",
+      "shift_days": 6
+    },
+    {
+      "module_id": "M23",
+      "old_start": "2027-01-05",
+      "new_start": "2027-01-12",
+      "old_end": "2027-01-08",
+      "new_end": "2027-01-14",
+      "old_eval": "2027-01-12",
+      "new_eval": "2027-01-18",
+      "shift_days": 6
+    },
+    {
+      "module_id": "M09",
+      "old_start": "2027-01-08",
+      "new_start": "2027-01-14",
+      "old_end": "2027-01-14",
+      "new_end": "2027-01-20",
+      "old_eval": "2027-01-18",
+      "new_eval": "2027-01-22",
+      "shift_days": 4
+    },
+    {
+      "module_id": "M10",
+      "old_start": "2027-01-22",
+      "new_start": "2027-01-28",
+      "old_end": "2027-01-29",
+      "new_end": "2027-02-04",
+      "old_eval": "2027-02-02",
+      "new_eval": "2027-02-08",
+      "shift_days": 6
+    },
+    {
+      "module_id": "M07",
+      "old_start": "2027-01-14",
+      "new_start": "2027-01-20",
+      "old_end": "2027-01-21",
+      "new_end": "2027-01-28",
+      "old_eval": "2027-01-25",
+      "new_eval": "2027-02-01",
+      "shift_days": 7
+    }
+  ],
+  "unchanged": 1,
+  "old_completion": "2027-02-02",
+  "new_completion": "2027-02-08",
+  "completion_shift_days": 6,
+  "max_checkpoint_slip_days": 7,
+  "old_deadline": "2027-02-26",
+  "new_deadline": "2027-02-26",
+  "at_risk_before": false,
+  "at_risk_after": false,
+  "prerequisites_respected": true,
+  "event_id": "evt-001",
+  "event_type": "RELEASE_CRUNCH",
+  "effective_from": "2026-12-21",
+  "effective_to": "2027-01-01",
+  "payload": {
+    "weekly_learning_hours": 1.5,
+    "previous_weekly_learning_hours": 6.0,
+    "note": "Two-week release crunch for finance feeds cut-over"
+  }
+}

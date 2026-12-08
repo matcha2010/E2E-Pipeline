@@ -1,0 +1,134 @@
+{
+  "run_id": "20261207T112553-4250ee",
+  "as_of": "2026-12-07",
+  "reference_created_now": false,
+  "cohort_size": 42,
+  "triggers": [
+    {
+      "trigger": "feature_drift",
+      "metric": "PSI(jd_fitment_score)",
+      "value": 0.0,
+      "threshold": 0.2,
+      "action": "re-baseline reference; review effort model & catalogue coverage",
+      "fired": false
+    },
+    {
+      "trigger": "jd_evolution",
+      "metric": "active JD fingerprints changed",
+      "value": 0,
+      "threshold": 0,
+      "action": "re-score open plans for n/a",
+      "fired": false
+    },
+    {
+      "trigger": "promotion_bar_change",
+      "metric": "competency matrix fingerprint changed",
+      "value": 0,
+      "threshold": 0,
+      "action": "re-run promotion readiness for open nominations",
+      "fired": false
+    },
+    {
+      "trigger": "new_tech_stack",
+      "metric": "OOV rate of PoC target stack",
+      "value": 0.143,
+      "threshold": 0.15,
+      "action": "add ['LangGraph'] to skill taxonomy & source catalogue modules",
+      "fired": false
+    },
+    {
+      "trigger": "jd_gap_from_week1",
+      "metric": "share of Week-1 expectations not in JD",
+      "value": 0.429,
+      "threshold": 0,
+      "action": "propose JD update with ['incident_handoff', 'informatica_legacy', 'stakeholder_comms']",
+      "fired": true
+    },
+    {
+      "trigger": "schedule_slippage",
+      "metric": "mean completion shift per schedule event (days)",
+      "value": 4.33,
+      "threshold": 10,
+      "action": "recalibrate track allowances / flag teams with recurring crunches",
+      "fired": false
+    },
+    {
+      "trigger": "effort_model_concept_drift",
+      "metric": "backtest MAE vs naive baseline",
+      "value": 0.0563,
+      "threshold": 0.1733,
+      "action": "retrain effort model on recent completions",
+      "fired": false
+    },
+    {
+      "trigger": "fairness_parity",
+      "metric": "four-fifths + counterfactual invariance",
+      "value": 1,
+      "threshold": 1,
+      "action": "block plan release; investigate features",
+      "fired": false
+    }
+  ],
+  "fairness": {
+    "fitment_by_shift": {
+      "group_means": {
+        "rotational": 0.9146,
+        "general": 0.871
+      },
+      "group_sizes": {
+        "rotational": 16,
+        "general": 26
+      },
+      "min_max_ratio": 0.9523,
+      "passes_four_fifths": true
+    },
+    "fitment_by_leave": {
+      "group_means": {
+        "no_leave": 0.8799,
+        "has_leave": 0.9204
+      },
+      "group_sizes": {
+        "no_leave": 34,
+        "has_leave": 8
+      },
+      "min_max_ratio": 0.956,
+      "passes_four_fifths": true
+    },
+    "capacity_by_shift": {
+      "group_means": {
+        "rotational": 5.4906,
+        "general": 5.7468
+      },
+      "group_sizes": {
+        "rotational": 16,
+        "general": 26
+      },
+      "min_max_ratio": 0.9554,
+      "passes_four_fifths": true
+    },
+    "capacity_by_leave_note": "capacity is expected to be lower during approved leave; it only moves dates, and on-time metrics are leave-adjusted, so it is not a fairness violation",
+    "counterfactual_invariance": {
+      "scoring_features": [
+        "skill_gap_vector",
+        "jd_fitment_score",
+        "weighted_gap_index",
+        "interview_strength",
+        "improvement_severity",
+        "unsaid_responsibility_delta",
+        "appraisal_trend",
+        "promotion_readiness_gap",
+        "feedback_360_conflict",
+        "stack_delta"
+      ],
+      "employees_tested": 42,
+      "changed_under_flip": [],
+      "passes": true
+    }
+  },
+  "effort_model": {
+    "version": "60ba43681fa16772",
+    "mae_train": 0.0641,
+    "mae_test": 0.0563,
+    "mae_test_baseline_ratio_1": 0.1733
+  }
+}

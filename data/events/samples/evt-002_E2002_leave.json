@@ -1,0 +1,13 @@
+{
+  "event_id": "evt-002",
+  "event_type": "LEAVE_APPROVED",
+  "employee_id": "E2002",
+  "effective_from": "2027-01-11",
+  "effective_to": "2027-01-22",
+  "payload": {
+    "leave_type": "medical",
+    "approved_by": "M901"
+  },
+  "source": "hrms-leave",
+  "emitted_at": "2026-12-16T11:00:00+05:30"
+}

@@ -1,0 +1,27 @@
+{
+  "candidate_id": "E4004",
+  "requisition_id": "REQ-2026-318",
+  "interview_date": "2026-11-02",
+  "panel": [
+    {
+      "interviewer_id": "S502",
+      "round": "technical",
+      "recommendation": "strong_hire",
+      "overall_rating": 1,
+      "positives": [
+        {
+          "skill_id": "spark",
+          "evidence": "Good",
+          "strength": 5
+        }
+      ],
+      "improvements": [
+        {
+          "skill_id": "spark",
+          "note": "Could not write a basic join",
+          "severity": 3
+        }
+      ]
+    }
+  ]
+}

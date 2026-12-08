@@ -1,0 +1,9 @@
+role_id,matrix_version,skill_id,level,weight,behavioural_anchor
+DE-III,cm-2026.1,system_design,4,1.0,Leads design reviews for multi-team data systems
+DE-III,cm-2026.1,spark,4,1.0,Tunes and debugs large Spark workloads independently
+DE-III,cm-2026.1,data_modeling,4,0.9,Owns lakehouse modelling standards
+DE-III,cm-2026.1,airflow,4,0.8,Designs resilient orchestration patterns
+DE-III,cm-2026.1,mentoring,3,0.8,Regularly mentors 2+ engineers
+DE-III,cm-2026.1,cost_optimization,3,0.7,Drives measurable platform cost reductions
+DE-III,cm-2026.1,code_review,4,0.6,Sets review standards for the team
+DE-III,cm-2026.1,stakeholder_comms,3,0.6,Communicates trade-offs to business stakeholders

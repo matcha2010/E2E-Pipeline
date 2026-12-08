@@ -1,0 +1,9 @@
+{
+  "event_id": "evt-900",
+  "event_type": "SHIFT_CHANGE",
+  "effective_from": "2026-12-20",
+  "payload": {
+    "weekly_learning_hours": "lots"
+  },
+  "source": "unknown"
+}

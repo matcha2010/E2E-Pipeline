@@ -1,0 +1,6 @@
+sme_id,name,skills
+S501,Deepa Menon,spark;airflow;data_modeling;system_design
+S502,Arjun Shetty,python;sql;data_quality;code_review;security_compliance
+S503,Meera Pillai,aws_core;aws_serverless;aws_bedrock;vector_db;prompt_engineering;terraform
+S504,Farhan Qureshi,informatica_legacy;incident_handoff;kafka;java_spring
+S505,Lakshmi Rao,mentoring;stakeholder_comms;cost_optimization

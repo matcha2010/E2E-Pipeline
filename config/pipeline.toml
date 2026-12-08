@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------------------
+# L&D Competency Pipeline - central configuration
+# Every value here is hashed into the run manifest, so any change is traceable.
+# ---------------------------------------------------------------------------
+
+[pipeline]
+name = "lnd-competency-pipeline"
+config_version = "1.4.0"
+# Fixed "as-of" date makes every run deterministic and reproducible.
+reference_date = "2026-12-07"
+plan_start_date = "2026-12-14"
+timezone = "Asia/Kolkata"
+
+[paths]
+sources = "data/sources"
+events_inbox = "data/events/inbox"
+lakehouse = "lakehouse"
+outputs = "outputs"
+logs = "logs"
+
+[orchestration]
+max_retries = 3
+backoff_base_seconds = 0.2        # exponential: 0.2, 0.4, 0.8 ...
+# Simulates a flaky HRMS API on the first attempt so retries show up in logs.
+simulate_transient_failure_sources = ["hrms_schedule_feed"]
+
+[quality]
+# Records whose free text contains hard national identifiers are quarantined.
+hard_identifier_types = ["AADHAAR", "PAN", "BANK_ACCOUNT", "PASSPORT"]
+# Contact PII is masked but the record may pass.
+soft_identifier_types = ["EMAIL", "PHONE", "DOB"]
+schedule_feed_max_age_days = 14
+feedback_conflict_spread = 3       # rater spread (max-min) on a 1-5 scale that counts as a sharp conflict
+
+[features]
+registry_version = "2.1.0"
+default_weekly_learning_hours = 6.0
+min_learning_hours_floor = 0.0
+lookback_appraisal_cycles = 3
+
+[planner]
+rules_version = "3.0.2"
+retrieval_top_k = 4
+retrieval_min_similarity = 0.10
+# Track-specific weekly learning allowance (hours) agreed with L&D.
+[planner.track_allowance]
+onboarding = 6.0
+promotion = 4.0
+work_stack_shift = 10.0
+
+[planner.pass_threshold]
+onboarding = 3.0     # rubric scale 1-4
+promotion = 3.25
+work_stack_shift = 3.0
+
+[scheduler]
+working_days = [0, 1, 2, 3, 4]    # Monday..Friday
+eval_buffer_business_days = 2
+max_horizon_days = 365
+
+[monitoring]
+psi_alert_threshold = 0.2
+oov_skill_rate_threshold = 0.15
+slippage_alert_days = 10
+fairness_min_ratio = 0.8          # four-fifths rule
+
+[governance]
+pseudonymisation_salt_env = "LND_PSEUDO_SALT"
+pseudonymisation_salt_default = "demo-salt-rotate-in-prod"
+retention_days_raw = 180
+retention_days_interview_notes = 365
+lawful_purpose = "learning_and_development"

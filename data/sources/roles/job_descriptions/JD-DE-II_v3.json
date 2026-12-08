@@ -1,0 +1,46 @@
+{
+  "jd_id": "JD-DE-II",
+  "role_id": "DE-II",
+  "title": "Data Engineer II",
+  "jd_version": "v3",
+  "effective_from": "2026-06-01",
+  "status": "active",
+  "summary": "Build, test and operate governed batch pipelines on Spark and Airflow; own data-quality checks and secure handling of personal data.",
+  "required_skills": [
+    {
+      "skill_id": "python",
+      "level": 3,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "sql",
+      "level": 3,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "spark",
+      "level": 3,
+      "weight": 1.0
+    },
+    {
+      "skill_id": "airflow",
+      "level": 3,
+      "weight": 0.9
+    },
+    {
+      "skill_id": "data_modeling",
+      "level": 3,
+      "weight": 0.7
+    },
+    {
+      "skill_id": "data_quality",
+      "level": 3,
+      "weight": 0.8
+    },
+    {
+      "skill_id": "security_compliance",
+      "level": 2,
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "plan": {
+    "plan_id": "PLN-E1001-TR-001",
+    "employee_id": "E1001",
+    "manager_id": "M900",
+    "request_id": "TR-001",
+    "track": "onboarding",
+    "target_role": "DE-II",
+    "target_jd_version": "v3",
+    "deadline": "2027-02-26",
+    "as_of": "2026-12-07",
+    "status": "DRAFT_PENDING_APPROVAL",
+    "rules_version": "3.0.2",
+    "effort_model_version": "60ba43681fa16772",
+    "capacity_source": "hrms_feed",
+    "feature_snapshot": {
+      "jd_fitment_score": 0.625,
+      "weighted_gap_index": 0.3617,
+      "interview_strength": 0.75,
+      "improvement_severity": 0.9111,
+      "unsaid_responsibility_delta": {
+        "count": 3,
+        "skills": [
+          "incident_handoff",
+          "informatica_legacy",
+          "stakeholder_comms"
+        ],
+        "unmapped": 1,
+        "confirms_jd": 3
+      },
+      "appraisal_trend": null,
+      "promotion_readiness_gap": null,
+      "feedback_360_conflict": null,
+      "stack_delta": null,
+      "ramp_urgency": {
+        "hours_needed": 29.0,
+        "capacity_to_deadline": 57.0,
+        "urgency": 0.509,
+        "deadline": "2027-02-26"
+      }
+    },
+    "gaps": {
+      "airflow": {
+        "required": 3,
+        "current": 1,
+        "gap": 2,
+        "weight": 0.9,
+        "origin": "jd",
+        "evidence": "interview"
+      },
+      "data_modeling": {
+        "required": 3,
+        "current": 2,
+        "gap": 1,
+        "weight": 0.7,
+        "origin": "jd",
+        "evidence": "interview"
+      },
+      "data_quality": {
+        "required": 3,
+        "current": 2,
+        "gap": 1,
+        "weight": 0.8,
+        "origin": "jd",
+        "evidence": "interview"
+      },
+      "security_compliance": {
+        "required": 2,
+        "current": 0,
+        "gap": 2,
+        "weight": 0.5,
+        "origin": "jd",
+        "evidence": "none"
+      },
+      "incident_handoff": {
+        "required": 3,
+        "current": 0,
+        "gap": 3,
+        "weight": 0.7,
+        "origin": "week1_unsaid(line 6)",
+        "evidence": "none"
+      },
+      "informatica_legacy": {
+        "required": 3,
+        "current": 0,
+        "gap": 3,
+        "weight": 0.7,
+        "origin": "week1_unsaid(line 7)",
+        "evidence": "none"
+      }
+    },
+    "modules": [
+      {
+        "seq": 1,
+        "module_id": "M11",
+        "title": "On-call & Incident Handoff Playbook",
+        "skill_id": "incident_handoff",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 4.0,
+        "base_hours": 3.0,
+        "prerequisites": [],
+        "why": "gap",
+        "gap_origin": "week1_unsaid(line 6)",
+        "priority": 2.52,
+        "evaluation": {
+          "task": "Lead one nightly on-call handoff with SRE while shadowed; handoff checklist signed.",
+          "assessment_type": "shadowing",
+          "rubric_template": "RT-SHADOW@v1",
+          "criteria": [
+            {
+              "name": "Runbook steps executed correctly",
+              "weight": 0.5
+            },
+            {
+              "name": "Escalation judgement",
+              "weight": 0.3
+            },
+            {
+              "name": "Handoff notes quality",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.0,
+          "pass_rule": "weighted score >= 3.0 AND no criterion scored 1",
+          "reviewer": {
+            "role": "reporting_manager",
+            "reviewer_ids": [
+              "M900"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 2,
+        "module_id": "M05",
+        "title": "Airflow Orchestration Essentials",
+        "skill_id": "airflow",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 9.0,
+        "base_hours": 8.0,
+        "prerequisites": [],
+        "why": "gap",
+        "gap_origin": "jd",
+        "priority": 2.16,
+        "evaluation": {
+          "task": "Author a DAG with retries, SLAs and failure alerts for the nightly finance load.",
+          "assessment_type": "hands_on",
+          "rubric_template": "RT-HANDSON@v2",
+          "criteria": [
+            {
+              "name": "Functional correctness",
+              "weight": 0.4
+            },
+            {
+              "name": "Code quality & tests",
+              "weight": 0.2
+            },
+            {
+              "name": "Performance & efficiency",
+              "weight": 0.2
+            },
+            {
+              "name": "Documentation & handover",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.0,
+          "pass_rule": "weighted score >= 3.0 AND no criterion scored 1",
+          "reviewer": {
+            "role": "sme_assessor",
+            "reviewer_ids": [
+              "S501"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 3,
+        "module_id": "M23",
+        "title": "DPDP & Secure Data Handling",
+        "skill_id": "security_compliance",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 2.5,
+        "base_hours": 2.0,
+        "prerequisites": [],
+        "why": "gap",
+        "gap_origin": "jd",
+        "priority": 1.2,
+        "evaluation": {
+          "task": "Classify and mask PII in a sample dataset; pass a 20-question compliance quiz (>=80%).",
+          "assessment_type": "hands_on",
+          "rubric_template": "RT-HANDSON@v2",
+          "criteria": [
+            {
+              "name": "Functional correctness",
+              "weight": 0.4
+            },
+            {
+              "name": "Code quality & tests",
+              "weight": 0.2
+            },
+            {
+              "name": "Performance & efficiency",
+              "weight": 0.2
+            },
+            {
+              "name": "Documentation & handover",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.0,
+          "pass_rule": "weighted score >= 3.0 AND no criterion scored 1",
+          "reviewer": {
+            "role": "sme_assessor",
+            "reviewer_ids": [
+              "S502"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 4,
+        "module_id": "M09",
+        "title": "Data Quality Engineering & Validation Gates",
+        "skill_id": "data_quality",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 5.0,
+        "base_hours": 6.0,
+        "prerequisites": [],
+        "why": "gap",
+        "gap_origin": "jd",
+        "priority": 0.96,
+        "evaluation": {
+          "task": "Add schema, null and freshness checks with quarantine routing to an existing pipeline.",
+          "assessment_type": "hands_on",
+          "rubric_template": "RT-HANDSON@v2",
+          "criteria": [
+            {
+              "name": "Functional correctness",
+              "weight": 0.4
+            },
+            {
+              "name": "Code quality & tests",
+              "weight": 0.2
+            },
+            {
+              "name": "Performance & efficiency",
+              "weight": 0.2
+            },
+            {
+              "name": "Documentation & handover",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.0,
+          "pass_rule": "weighted score >= 3.0 AND no criterion scored 1",
+          "reviewer": {
+            "role": "sme_assessor",
+            "reviewer_ids": [
+              "S502"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 5,
+        "module_id": "M10",
+        "title": "Legacy Informatica PowerCenter Runbook",
+        "skill_id": "informatica_legacy",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 5.5,
+        "base_hours": 4.0,
+        "prerequisites": [
+          "M09"
+        ],
+        "why": "gap",
+        "gap_origin": "week1_unsaid(line 7)",
+        "priority": 2.52,
+        "evaluation": {
+          "task": "Restart and patch a failed PowerCenter workflow under observation using the runbook.",
+          "assessment_type": "shadowing",
+          "rubric_template": "RT-SHADOW@v1",
+          "criteria": [
+            {
+              "name": "Runbook steps executed correctly",
+              "weight": 0.5
+            },
+            {
+              "name": "Escalation judgement",
+              "weight": 0.3
+            },
+            {
+              "name": "Handoff notes quality",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.0,
+          "pass_rule": "weighted score >= 3.0 AND no criterion scored 1",
+          "reviewer": {
+            "role": "reporting_manager",
+            "reviewer_ids": [
+              "M900"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      },
+      {
+        "seq": 6,
+        "module_id": "M07",
+        "title": "Dimensional Data Modeling",
+        "skill_id": "data_modeling",
+        "target_level": 3,
+        "optional": false,
+        "est_hours": 6.5,
+        "base_hours": 8.0,
+        "prerequisites": [],
+        "why": "gap",
+        "gap_origin": "jd",
+        "priority": 0.84,
+        "evaluation": {
+          "task": "Model the finance ledger as a star schema with SCD2 customer dimension; peer-reviewed ERD.",
+          "assessment_type": "hands_on",
+          "rubric_template": "RT-HANDSON@v2",
+          "criteria": [
+            {
+              "name": "Functional correctness",
+              "weight": 0.4
+            },
+            {
+              "name": "Code quality & tests",
+              "weight": 0.2
+            },
+            {
+              "name": "Performance & efficiency",
+              "weight": 0.2
+            },
+            {
+              "name": "Documentation & handover",
+              "weight": 0.2
+            }
+          ],
+          "scale": {
+            "1": "Not yet - needs significant support",
+            "2": "Developing - partially meets with guidance",
+            "3": "Proficient - meets independently",
+            "4": "Advanced - exceeds; could teach others"
+          },
+          "pass_threshold": 3.0,
+          "pass_rule": "weighted score >= 3.0 AND no criterion scored 1",
+          "reviewer": {
+            "role": "sme_assessor",
+            "reviewer_ids": [
+              "S501"
+            ]
+          },
+          "sign_off": "human reviewer required; AI never records a pass/fail"
+        }
+      }
+    ],
+    "waived_prerequisites": [
+      {
+        "module_id": "M02",
+        "for": "M09",
+        "why": "evidence sql>=4"
+      },
+      {
+        "module_id": "M02",
+        "for": "M07",
+        "why": "evidence sql>=4"
+      },
+      {
+        "module_id": "M01",
+        "for": "M05",
+        "why": "evidence python>=3"
+      }
+    ],
+    "catalog_gaps": [],
+    "references": [
+      {
+        "for_expectation_line": 6,
+        "doc_id": "KT_finance_feeds_transcript",
+        "score": 0.118,
+        "matched_terms": [
+          "priya",
+          "sre",
+          "handoff"
+        ]
+      },
+      {
+        "for_expectation_line": 7,
+        "doc_id": "KT_finance_feeds_transcript",
+        "score": 0.2172,
+        "matched_terms": [
+          "restart",
+          "powercenter",
+          "month-end",
+          "patch"
+        ]
+      }
+    ],
+    "total_hours": 32.5,
+    "human_review": [
+      "Hiring manager approves plan (probation decisions stay with the manager)",
+      "L&D partner to confirm Week-1 unsaid responsibilities and propose a JD update"
+    ],
+    "must_not_do": [
+      "Never approve or reject a promotion - output is developmental evidence for the committee only.",
+      "Never fail or extend probation - rubric results go to the manager for human sign-off.",
+      "Never use gender, shift pattern, leave or medical information to score readiness.",
+      "Never expose interview notes, committee inputs or leave reasons outside the RBAC policy.",
+      "Never auto-publish a changed plan *scope*; only timeline shifts are auto-applied (with notification)."
+    ],
+    "plan_hash": "2c6fdf914a53b776"
+  },
+  "timeline": {
+    "plan_id": "PLN-E1001-TR-001",
+    "items": [
+      {
+        "module_id": "M11",
+        "start": "2026-12-15",
+        "end": "2026-12-18",
+        "eval_date": "2026-12-22",
+        "hours": 4.0,
+        "prerequisites": [],
+        "optional": false
+      },
+      {
+        "module_id": "M05",
+        "start": "2026-12-18",
+        "end": "2027-01-05",
+        "eval_date": "2027-01-07",
+        "hours": 9.0,
+        "prerequisites": [],
+        "optional": false
+      },
+      {
+        "module_id": "M23",
+        "start": "2027-01-05",
+        "end": "2027-01-08",
+        "eval_date": "2027-01-12",
+        "hours": 2.5,
+        "prerequisites": [],
+        "optional": false
+      },
+      {
+        "module_id": "M09",
+        "start": "2027-01-08",
+        "end": "2027-01-14",
+        "eval_date": "2027-01-18",
+        "hours": 5.0,
+        "prerequisites": [],
+        "optional": false
+      },
+      {
+        "module_id": "M10",
+        "start": "2027-01-22",
+        "end": "2027-01-29",
+        "eval_date": "2027-02-02",
+        "hours": 5.5,
+        "prerequisites": [
+          "M09"
+        ],
+        "optional": false
+      },
+      {
+        "module_id": "M07",
+        "start": "2027-01-14",
+        "end": "2027-01-21",
+        "eval_date": "2027-01-25",
+        "hours": 6.5,
+        "prerequisites": [],
+        "optional": false
+      }
+    ],
+    "completion_date": "2027-02-02",
+    "deadline": "2027-02-26",
+    "at_risk": false,
+    "proposals": [],
+    "capacity_hours_used": 32.5,
+    "zero_capacity_workdays": 1,
+    "invariants": {
+      "prerequisites_respected": true,
+      "violations": []
+    }
+  }
+}

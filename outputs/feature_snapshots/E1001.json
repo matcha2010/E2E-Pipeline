@@ -1,0 +1,167 @@
+{
+  "skill_gap_vector": {
+    "python": {
+      "required": 3,
+      "current": 4,
+      "gap": 0,
+      "weight": 1.0,
+      "origin": "jd",
+      "evidence": "interview"
+    },
+    "sql": {
+      "required": 3,
+      "current": 4,
+      "gap": 0,
+      "weight": 1.0,
+      "origin": "jd",
+      "evidence": "interview"
+    },
+    "spark": {
+      "required": 3,
+      "current": 4,
+      "gap": 0,
+      "weight": 1.0,
+      "origin": "jd",
+      "evidence": "interview"
+    },
+    "airflow": {
+      "required": 3,
+      "current": 1,
+      "gap": 2,
+      "weight": 0.9,
+      "origin": "jd",
+      "evidence": "interview"
+    },
+    "data_modeling": {
+      "required": 3,
+      "current": 2,
+      "gap": 1,
+      "weight": 0.7,
+      "origin": "jd",
+      "evidence": "interview"
+    },
+    "data_quality": {
+      "required": 3,
+      "current": 2,
+      "gap": 1,
+      "weight": 0.8,
+      "origin": "jd",
+      "evidence": "interview"
+    },
+    "security_compliance": {
+      "required": 2,
+      "current": 0,
+      "gap": 2,
+      "weight": 0.5,
+      "origin": "jd",
+      "evidence": "none"
+    },
+    "incident_handoff": {
+      "required": 3,
+      "current": 0,
+      "gap": 3,
+      "weight": 0.7,
+      "origin": "week1_unsaid(line 6)",
+      "evidence": "none"
+    },
+    "informatica_legacy": {
+      "required": 3,
+      "current": 0,
+      "gap": 3,
+      "weight": 0.7,
+      "origin": "week1_unsaid(line 7)",
+      "evidence": "none"
+    },
+    "stakeholder_comms": {
+      "required": 3,
+      "current": 3,
+      "gap": 0,
+      "weight": 0.7,
+      "origin": "week1_unsaid(line 8)",
+      "evidence": "interview"
+    }
+  },
+  "jd_fitment_score": 0.625,
+  "weighted_gap_index": 0.3617,
+  "interview_strength": 0.75,
+  "improvement_severity": 0.9111,
+  "unsaid_responsibility_delta": {
+    "count": 3,
+    "skills": [
+      "incident_handoff",
+      "informatica_legacy",
+      "stakeholder_comms"
+    ],
+    "unmapped": 1,
+    "confirms_jd": 3
+  },
+  "appraisal_trend": null,
+  "promotion_readiness_gap": null,
+  "feedback_360_conflict": null,
+  "stack_delta": null,
+  "weekly_capacity_hours": [
+    {
+      "week_start": "2026-12-14",
+      "hours": 4.8
+    },
+    {
+      "week_start": "2026-12-21",
+      "hours": 4.8
+    },
+    {
+      "week_start": "2026-12-28",
+      "hours": 2.4
+    },
+    {
+      "week_start": "2027-01-04",
+      "hours": 4.2
+    },
+    {
+      "week_start": "2027-01-11",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-01-18",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-01-25",
+      "hours": 4.8
+    },
+    {
+      "week_start": "2027-02-01",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-02-08",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-02-15",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-02-22",
+      "hours": 6.0
+    },
+    {
+      "week_start": "2027-03-01",
+      "hours": 6.0
+    }
+  ],
+  "high_load_windows": [
+    {
+      "start": "2026-12-28",
+      "end": "2027-01-06",
+      "type": "quarter_end_close",
+      "load_factor": 0.5
+    }
+  ],
+  "ramp_urgency": {
+    "hours_needed": 29.0,
+    "capacity_to_deadline": 57.0,
+    "urgency": 0.509,
+    "deadline": "2027-02-26"
+  },
+  "learning_velocity": 0
+}

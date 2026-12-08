@@ -1,0 +1,15 @@
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/.env
+/.env.*
+
+# Local runtime state and the original course handout
+/lakehouse/
+/logs/
+/data/events/inbox/
+/data/events/processed/
+/data/events/dead_letter/
+/Assignment 1.docx

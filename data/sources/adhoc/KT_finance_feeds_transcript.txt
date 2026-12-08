@@ -1,0 +1,6 @@
+KT session transcript - Finance feeds handover - 2026-12-04
+Speakers: Farhan Qureshi (outgoing), Priya Nair (incoming)
+Farhan: The PowerCenter workflow wf_fin_gl_daily fails at month-end when the source file is late. Restart from the session log, never from the start.
+Farhan: Patch the parameter file under /infa/params before restart. Handoff to SRE happens at 22:00 IST in the #platform-oncall channel.
+Farhan: dq-lite skips columns that are fully null, so add an explicit not-null expectation.
+Farhan: If anything breaks call me on [DEMO_PHONE].
